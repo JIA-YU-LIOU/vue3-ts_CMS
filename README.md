@@ -42,7 +42,8 @@ Copy-Item .env.example .env
 npm run dev        # 啟動開發伺服器
 npm run type-check # 執行 Vue / TypeScript 型別檢查
 npm run build      # 型別檢查並建立正式版
-npm run lint       # 執行 lint（目前 script 會自動修正檔案）
+npm run lint       # 執行不會修改檔案的 lint 檢查
+npm run lint:fix   # 執行 lint 並自動修正可修正項目
 npm run format     # 格式化 src 目錄
 ```
 

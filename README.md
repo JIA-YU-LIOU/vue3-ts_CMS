@@ -1,48 +1,73 @@
-# 1150904_vue3+ts_CMS
+# Vue 3 + TypeScript CMS
 
-This template should help get you started developing with Vue 3 in Vite.
+一個以 Vue 3 與 TypeScript 製作的後台管理介面作品，涵蓋登入流程、資料管理、權限管理與儀表板圖表。
 
-## Recommended IDE Setup
+- **線上展示：** [vue3-tscms.vercel.app](https://vue3-tscms.vercel.app)
+- **技術：** Vue 3、TypeScript、Vite、Pinia、Vue Router、Element Plus、ECharts、Axios
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## 功能
 
-## Recommended Browser Setup
+- 登入介面，支援帳號與手機登入頁籤
+- 儀表板與資料分析頁面，使用 ECharts 呈現圖表
+- 系統管理：使用者、角色、部門與選單頁面
+- 產品分類與產品列表管理介面
+- 故事列表與聊天室頁面
+- 共用搜尋、表格、表單 Modal、側邊選單與麵包屑元件
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+## 專案畫面
 
-## Type Support for `.vue` Imports in TS
+可以直接開啟上方線上展示查看介面。若需要登入，請使用專案目前提供的登入流程；此 repo 未提供公開測試帳密。
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+## 本機啟動
 
-## Customize configuration
+需求：Node.js 22.18+（或 24.12+）與 npm。
 
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
+```bash
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
+cp .env.example .env
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+Windows PowerShell 可用以下指令複製環境檔：
 
-```sh
-npm run build
+```powershell
+Copy-Item .env.example .env
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+請依實際 API 環境設定 `.env` 中的 `VITE_API_URL` 與 `VITE_API_TIME_OUT`。不要將私密金鑰或正式環境憑證提交到 repo。
 
-```sh
-npm run lint
+## 常用指令
+
+```bash
+npm run dev        # 啟動開發伺服器
+npm run type-check # 執行 Vue / TypeScript 型別檢查
+npm run build      # 型別檢查並建立正式版
+npm run lint       # 執行 lint（目前 script 會自動修正檔案）
+npm run format     # 格式化 src 目錄
 ```
+
+## 技術選擇
+
+- **Vue 3 + TypeScript：** 建立元件化介面並提供型別檢查
+- **Pinia + Vue Router：** 管理應用狀態與頁面導覽
+- **Element Plus：** 提供後台常用表單、表格與互動元件
+- **ECharts：** 呈現儀表板資料視覺化
+- **Axios：** 封裝 HTTP 請求
+
+## 專案結構
+
+```text
+src/
+├─ assets/       # 樣式與圖片
+├─ components/   # 登入、主版型、表格與圖表元件
+├─ global/       # 全域常數與元件註冊
+├─ router/       # 路由與導覽守衛
+├─ services/     # API 請求與模組
+├─ stores/       # Pinia 狀態管理
+├─ utils/        # 快取、選單映射等工具
+└─ views/        # 登入、分析、產品、故事與系統管理頁面
+```
+
+## 專案狀態
+
+這是前端作品集專案。線上展示、API 可用性與登入資料可能依部署環境而異；若本機啟動失敗，請先確認 API URL 與後端服務設定。
